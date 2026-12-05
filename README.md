@@ -1,14 +1,14 @@
-# 📈 Discretionary Volatility Trading Dashboard & Option Mispricing Engine
+# Discretionary Volatility Trading Dashboard & Option Mispricing Engine
 
-![CI Pipeline](https://github.com/stefan931025-sys/discretionary-vol-dashboard/actions/workflows/ci.yml/badge.svg)
-![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)
-![License](https://img.shields.io/badge/license-MIT-green.svg)
+![VolDashboard CI](https://github.com/stefan931025-sys/discretionary-vol-dashboard/actions/workflows/ci.yml/badge.svg)
+![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
+![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-An institutional-grade decision-support engine designed for discretionary options and volatility traders. The system models underlying asset variance using a hybrid **GARCH(1,1)** statistical model and an **LSTM (Long Short-Term Memory)** neural network to forecast realized volatility ($\sigma_{\text{forecast}}$), comparing it in real time against market Implied Volatility ($\sigma_{\text{implied}}$) to identify actionable option mispricing setups.
+An institutional-grade decision-support engine designed for discretionary options and volatility traders. The system models underlying asset variance using a hybrid **GARCH(1,1)** statistical model and an **LSTM (Long Short-Term Memory)** neural network to forecast realized volatility ($\sigma_{\text{forecast}}$), comparing it in real time against market implied volatility ($\sigma_{\text{implied}}$) to identify actionable option mispricing setups.
 
 ---
 
-## 💡 Core Discretionary Trading Thesis
+## Core Discretionary Trading Thesis
 
 In discretionary options trading, models are not used for automated execution; rather, they serve as **quantitative decision-support systems**.
 
@@ -20,7 +20,7 @@ In discretionary options trading, models are not used for automated execution; r
 
 ---
 
-## 🛠️ Architecture & Tech Stack
+## Architecture & Tech Stack
 
 * **Language & Data:** Python 3.10+, `yfinance`, `pandas`, `numpy`
 * **Quantitative Modeling:** `arch` (GARCH(1,1) Conditional Volatility)
@@ -30,9 +30,20 @@ In discretionary options trading, models are not used for automated execution; r
 
 ---
 
-## 🚀 Local Setup & Running the Dashboard
+## Repository Structure
 
-### 1. Clone the Repository:
-```bash
-git clone [https://github.com/stefan931025-sys/discretionary-vol-dashboard.git](https://github.com/stefan931025-sys/discretionary-vol-dashboard.git)
-cd discretionary-vol-dashboard
+```text
+discretionary-vol-dashboard/
+├── .devcontainer/           # Devcontainer configuration for Codespaces
+├── .github/
+│   └── workflows/
+│       └── ci.yml           # GitHub Actions automated test workflow
+├── core/
+│   └── vol_engine.py        # Hybrid GARCH(1,1) + LSTM volatility engine
+├── tests/
+│   └── test_vol_engine.py   # Automated pytest suite
+├── Desk_Note.md             # Discretionary desk note & trading thesis
+├── app.py                   # Streamlit interactive dashboard entry point
+├── README.md                # System documentation
+├── repo_auditor.py          # Static AST analysis governance tool
+└── requirements.txt         # Python dependencies

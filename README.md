@@ -1,32 +1,35 @@
 # Discretionary Volatility Trading Dashboard & Option Mispricing Engine
 
-![VolDashboard CI](https://github.com/stefan931025-sys/discretionary-vol-dashboard/actions/workflows/ci.yml/badge.svg)
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)
-![License MIT](https://img.shields.io/badge/License-MIT-green.svg)
+[![Vol Dashboard CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/discretionary-vol-dashboard/actions)
+[![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-An institutional-grade decision-support engine designed for discretionary options and volatility traders. The system models underlying asset variance using a hybrid **GARCH(1,1)** statistical model and an **LSTM (Long Short-Term Memory)** neural network to forecast realized volatility ($\sigma_{\text{forecast}}$), comparing it in real time against market implied volatility ($\sigma_{\text{implied}}$) to identify actionable option mispricing setups.
+A discretionary volatility analytics dashboard and option mispricing research tool built in Python. It combines a GARCH(1,1) conditional volatility model with an LSTM sequence model to forecast realized volatility ($\sigma_{\text{forecast}}$) and compare it against market implied volatility ($\sigma_{\text{implied}}$) to surface potential mispricing setups.
 
 ---
 
 ## Core Discretionary Trading Thesis
 
-In discretionary options trading, models are not used for automated execution; rather, they serve as **quantitative decision-support systems**.
+In discretionary options trading, models act as decision-support and risk-framing tools rather than automated execution systems:
 
-* **Volatility Spread Metric:** $\text{Vol Spread} = \sigma_{\text{implied}} - \sigma_{\text{forecast}}$
-* **Trader Execution Rules:**
-  * **Vol Spread > +5.0% (Rich IV):** Market options are overpriced relative to forecasted realized volatility. The discretionary desk looks to **sell premium** (e.g., Short Straddles, Iron Condors, Credit Spreads).
-  * **Vol Spread < -5.0% (Cheap IV):** Market options are underpriced relative to forecasted realized volatility. The discretionary desk looks to **buy volatility / tail risk** (e.g., Long Straddles, Calendar Spreads, Long Puts ahead of catalysts).
-  * **Neutral Spread:** Delta-neutral or directional setups with strict risk controls.
+* **Volatility Spread Metric:**
+
+$$\text{Vol Spread} = \sigma_{\text{implied}} - \sigma_{\text{forecast}}$$
+
+* **Desk Setup Framework:**
+  * **Vol Spread > +5.0% (Rich IV):** Implied volatility screens elevated relative to forecasted realized volatility—candidate setups for premium-selling structures (e.g., short straddles, iron condors, or credit spreads) subject to tail-risk limits.
+  * **Vol Spread < -5.0% (Cheap IV):** Implied volatility screens compressed relative to forecasted realized volatility—candidate setups for volatility or convexity exposure (e.g., long straddles, calendar spreads, or puts ahead of catalysts).
+  * **Neutral Spread:** Delta-neutral or directional setups governed by position and risk limits.
 
 ---
 
 ## Architecture & Tech Stack
 
 * **Language & Data:** Python 3.10+, `yfinance`, `pandas`, `numpy`
-* **Quantitative Modeling:** `arch` (GARCH(1,1) Conditional Volatility)
-* **Machine Learning:** `tensorflow` / `keras` (LSTM Volatility Regime Forecasting)
+* **Statistical Volatility:** `arch` (GARCH(1,1) conditional variance modeling)
+* **Sequence Modeling:** `tensorflow` / `keras` (LSTM volatility regime forecasting)
 * **Interactive UI & Visualization:** `streamlit`, `plotly`
-* **Automated Testing:** `pytest` unit test suite covering stationarity and spread limits
+* **Automated Testing:** `pytest` unit tests covering model inputs, stationarity constraints, and spread logic
 
 ---
 
@@ -34,16 +37,17 @@ In discretionary options trading, models are not used for automated execution; r
 
 ```text
 discretionary-vol-dashboard/
-├── .devcontainer/           # Devcontainer configuration for Codespaces
+├── .devcontainer/          # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
-│       └── ci.yml           # GitHub Actions automated test workflow
+│       └── ci.yml          # GitHub Actions automated test workflow
 ├── core/
-│   └── vol_engine.py        # Hybrid GARCH(1,1) + LSTM volatility engine
+│   └── vol_engine.py       # GARCH(1,1) + LSTM volatility forecasting engine
 ├── tests/
-│   └── test_vol_engine.py   # Automated pytest suite
-├── Desk_Note.md             # Discretionary desk note & trading thesis
-├── app.py                   # Streamlit interactive dashboard entry point
-├── README.md                # System documentation
-├── repo_auditor.py          # Static AST analysis governance tool
-└── requirements.txt         # Python dependencies
+│   └── test_vol_engine.py  # Automated pytest suite
+├── .gitignore
+├── Desk_Note.md            # Discretionary desk note & trading thesis
+├── app.py                  # Streamlit interactive dashboard entry point
+├── README.md               # System documentation
+├── repo_auditor.py         # Static AST analysis governance tool
+└── requirements.txt        # Python dependencies

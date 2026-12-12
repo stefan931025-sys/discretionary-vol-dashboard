@@ -1,25 +1,31 @@
-# Discretionary Volatility Trading Dashboard & Option Mispricing Engine
+# Volatility-Regime Research & Option Mispricing Framework
 
-[![Vol Dashboard CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/discretionary-vol-dashboard/actions)
+[![Vol Research CI](https://img.shields.io/badge/CI-passing-brightgreen.svg)](https://github.com/stefan931025-sys/discretionary-vol-dashboard/actions)
 [![Python 3.10](https://img.shields.io/badge/Python-3.10-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
-A discretionary volatility analytics dashboard and option mispricing research tool built in Python. It combines a GARCH(1,1) conditional volatility model with an LSTM sequence model to forecast realized volatility ($\sigma_{\text{forecast}}$) and compare it against market implied volatility ($\sigma_{\text{implied}}$) to surface potential mispricing setups.
+A volatility-regime analytics dashboard and option mispricing research framework in Python combining a GARCH(1,1) conditional variance model with an LSTM sequence model to forecast forward realized volatility ($\sigma_{\text{forecast}}$) and compare it against market implied volatility ($\sigma_{\text{implied}}$).
 
 ---
 
-## Core Discretionary Trading Thesis
+## Core Research & Risk Modules
 
-In discretionary options trading, models act as decision-support and risk-framing tools rather than automated execution systems:
+* **Volatility Spread Diagnostic:** Tracks implied-versus-forecasted volatility spreads to flag potential rich or cheap implied volatility regimes.
+* **Regime & Risk Guardrails:** Evaluates volatility divergence against tail-risk and position-risk boundaries rather than relying on standalone point estimates.
+* **Hybrid Volatility Modeling:** Pairs GARCH(1,1) conditional variance estimation with LSTM sequence modeling to capture regime dynamics.
+* **Interactive Research Interface:** Provides a Streamlit and Plotly dashboard (`app.py`) for inspecting volatility spreads, regime shifts, and test diagnostics.
 
-* **Volatility Spread Metric:**
+---
+
+## Volatility Spread Specification
+
+### Implied vs. Forecasted Volatility Spread
 
 $$\text{Vol Spread} = \sigma_{\text{implied}} - \sigma_{\text{forecast}}$$
 
-* **Desk Setup Framework:**
-  * **Vol Spread > +5.0% (Rich IV):** Implied volatility screens elevated relative to forecasted realized volatility—candidate setups for premium-selling structures (e.g., short straddles, iron condors, or credit spreads) subject to tail-risk limits.
-  * **Vol Spread < -5.0% (Cheap IV):** Implied volatility screens compressed relative to forecasted realized volatility—candidate setups for volatility or convexity exposure (e.g., long straddles, calendar spreads, or puts ahead of catalysts).
-  * **Neutral Spread:** Delta-neutral or directional setups governed by position and risk limits.
+* **Elevated IV Regime ($\text{Vol Spread} > +5.0\%$):** Implied volatility screens high relative to forecasted realized volatility, subject to tail-risk limits.
+* **Compressed IV Regime ($\text{Vol Spread} < -5.0\%$):** Implied volatility screens low relative to forecasted realized volatility, subject to convexity and risk limits.
+* **Neutral Regime:** Volatility spread remains within bounded risk tolerances.
 
 ---
 
@@ -37,17 +43,17 @@ $$\text{Vol Spread} = \sigma_{\text{implied}} - \sigma_{\text{forecast}}$$
 
 ```text
 discretionary-vol-dashboard/
-├── .devcontainer/          # Devcontainer configuration for Codespaces
+├── .devcontainer/                    # Devcontainer configuration for Codespaces
 ├── .github/
 │   └── workflows/
-│       └── ci.yml          # GitHub Actions automated test workflow
+│       └── ci.yml                    # GitHub Actions automated test workflow
 ├── core/
-│   └── vol_engine.py       # GARCH(1,1) + LSTM volatility forecasting engine
+│   └── vol_engine.py                 # GARCH(1,1) + LSTM volatility forecasting engine
 ├── tests/
-│   └── test_vol_engine.py  # Automated pytest suite
+│   └── test_vol_engine.py            # Automated pytest suite
 ├── .gitignore
-├── Desk_Note.md            # Discretionary desk note & trading thesis
-├── app.py                  # Streamlit interactive dashboard entry point
-├── README.md               # System documentation
-├── repo_auditor.py         # Static AST analysis governance tool
-└── requirements.txt        # Python dependencies
+├── app.py                            # Streamlit interactive research dashboard
+├── Desk_Note.md                      # Research note & volatility thesis summary
+├── README.md                         # Framework documentation
+├── repo_auditor.py                   # Static AST analysis governance tool
+└── requirements.txt                  # Python dependencies
